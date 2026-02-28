@@ -1,0 +1,430 @@
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: #141414;
+  border-right: 1px solid #2a2a2a;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.sidebar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f0f0f0;
+}
+
+.sidebar-status {
+  display: flex;
+  align-items: center;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-connected {
+  background: #28a745;
+  box-shadow: 0 0 4px #28a745;
+}
+
+.status-disconnected {
+  background: #666;
+}
+
+.sidebar-nav {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: #b0b0b0;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+  box-shadow: none;
+}
+
+.nav-item:hover {
+  background: #222;
+  color: #e0e0e0;
+  border-color: transparent;
+}
+
+.nav-item-active {
+  background: #252525;
+  color: #fff;
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  background: #333;
+  border-radius: 4px;
+  color: #ccc;
+  font-weight: 600;
+}
+
+.nav-label {
+  flex: 1;
+}
+
+.sidebar-section {
+  padding: 8px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #666;
+  padding: 8px 12px 4px;
+  font-weight: 600;
+}
+
+.thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.thread-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #999;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.thread-item:hover {
+  background: #222;
+  color: #ccc;
+}
+
+.thread-item-active {
+  background: #252525;
+  color: #e0e0e0;
+}
+
+.thread-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.thread-delete-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: monospace;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-left: auto;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+
+.thread-item:hover .thread-delete-btn {
+  display: block;
+}
+
+.thread-delete-btn:hover {
+  background: #dc354533;
+  color: #dc3545;
+}
+
+.thread-empty {
+  color: #555;
+  font-style: italic;
+  cursor: default;
+}
+
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid #2a2a2a;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-btn {
+  padding: 6px 12px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: #1e1e1e;
+  color: #ccc;
+  box-shadow: none;
+}
+
+.sidebar-btn:hover {
+  background: #282828;
+  border-color: #444;
+}
+
+.btn-connect {
+  background: #0d6efd;
+  border-color: #0d6efd;
+  color: #fff;
+}
+
+.btn-connect:hover {
+  background: #0b5ed7;
+  border-color: #0b5ed7;
+}
+
+.btn-login {
+  background: #1e1e1e;
+}
+
+.btn-disconnect {
+  background: #1e1e1e;
+  color: #dc3545;
+  border-color: #dc354555;
+}
+
+.btn-disconnect:hover {
+  background: #2a1a1a;
+  border-color: #dc3545;
+}
+
+.btn-logout {
+  background: #1e1e1e;
+  color: #ffb74d;
+  border-color: #ffb74d55;
+}
+
+.btn-logout:hover {
+  background: #2a2218;
+  border-color: #ffb74d;
+}
+
+/* Scrollbar */
+.sidebar-section::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-section::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-section::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+
+/* File changes panel */
+.sidebar-file-changes {
+  flex: 0 0 auto;
+  max-height: 200px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.file-changes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.file-change-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #999;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.file-change-item:hover {
+  background: #222;
+  color: #ccc;
+}
+
+.fc-icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 3px;
+  font-family: monospace;
+  flex-shrink: 0;
+}
+
+.fc-create {
+  background: #28a74533;
+  color: #28a745;
+}
+
+.fc-modify {
+  background: #ffb74d33;
+  color: #ffb74d;
+}
+
+.fc-delete {
+  background: #dc354533;
+  color: #dc3545;
+}
+
+.fc-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11px;
+}
+
+/* Login output panel */
+.sidebar-login-output {
+  flex: 0 0 auto;
+  border-top: 1px solid #2a2a2a;
+  background: #1a1a1a;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.login-output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 8px;
+}
+
+.login-output-close {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: monospace;
+  padding: 2px 6px;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.login-output-close:hover {
+  background: #333;
+  color: #ccc;
+}
+
+.login-output-body {
+  padding: 4px 12px 8px;
+}
+
+.login-output-line {
+  font-size: 11px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: #b0b0b0;
+  margin: 2px 0;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.login-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #333;
+  border-top-color: #0d6efd;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-left: 4px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Token input panel */
+.sidebar-token-input {
+  flex: 0 0 auto;
+  border-top: 1px solid #2a2a2a;
+  background: #1a1a1a;
+}
+
+.token-input-body {
+  padding: 4px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.token-input-field {
+  width: 100%;
+  padding: 6px 8px;
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #ccc;
+  font-size: 12px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.token-input-field:focus {
+  border-color: #0d6efd;
+}
+
+.token-input-field:disabled {
+  opacity: 0.5;
+}
+
+.token-error {
+  font-size: 11px;
+  color: #dc3545;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.token-input-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.token-input-actions .sidebar-btn {
+  flex: 1;
+  text-align: center;
+}

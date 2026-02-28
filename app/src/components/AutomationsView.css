@@ -1,0 +1,193 @@
+.automations-view {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #1a1a1a;
+  color: #e0e0e0;
+}
+
+.automations-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px 32px 16px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.automations-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.automations-subtitle {
+  font-size: 13px;
+  color: #666;
+}
+
+.btn-create {
+  padding: 6px 14px;
+  background: #0d6efd;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+  box-shadow: none;
+}
+
+.btn-create:hover:not(:disabled) {
+  background: #0b5ed7;
+  border-color: transparent;
+}
+
+.btn-create:disabled {
+  background: #333;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.automations-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 32px;
+}
+
+.create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.form-input,
+.form-textarea {
+  padding: 8px 12px;
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: #0d6efd;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-cancel,
+.btn-save {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.btn-cancel {
+  background: #252525;
+  color: #ccc;
+}
+
+.btn-cancel:hover {
+  background: #333;
+  border-color: transparent;
+}
+
+.btn-save {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.btn-save:hover:not(:disabled) {
+  background: #0b5ed7;
+  border-color: transparent;
+}
+
+.btn-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.automations-empty {
+  text-align: center;
+  color: #666;
+  padding: 48px 24px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.automation-card {
+  padding: 14px 16px;
+  background: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.automation-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.automation-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.automation-status {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.status-active {
+  background: #28a74522;
+  color: #28a745;
+}
+
+.status-paused {
+  background: #ffb74d22;
+  color: #ffb74d;
+}
+
+.status-disabled {
+  background: #66666622;
+  color: #666;
+}
+
+.automation-prompt {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 6px;
+}
+
+.automation-schedule {
+  font-size: 11px;
+  color: #666;
+}

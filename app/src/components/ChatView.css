@@ -1,0 +1,1176 @@
+.chat-view {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #1a1a1a;
+  color: #e0e0e0;
+}
+
+/* Toolbar */
+.chat-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 32px;
+  border-bottom: 1px solid #2a2a2a;
+  background: #1e1e1e;
+  flex-shrink: 0;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toolbar-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.toolbar-select {
+  padding: 4px 8px;
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #ccc;
+  font-size: 12px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.toolbar-select:focus {
+  border-color: #0d6efd;
+}
+
+.toolbar-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toolbar-status {
+  margin-left: auto;
+  font-size: 11px;
+  color: #28a745;
+  font-weight: 500;
+}
+
+/* Toolbar project directory */
+.toolbar-project-dir {
+  padding: 3px 8px;
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: 4px;
+  cursor: default;
+  max-width: 200px;
+  overflow: hidden;
+}
+
+.toolbar-dir-icon {
+  font-size: 11px;
+  color: #666;
+  font-weight: 600;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.toolbar-dir-path {
+  font-size: 11px;
+  color: #aaa;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Messages area */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Empty state */
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #666;
+}
+
+.empty-state h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #999;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+
+.btn-init-large {
+  margin-top: 16px;
+  padding: 10px 24px;
+  background: #0d6efd;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+  box-shadow: none;
+}
+
+.btn-init-large:hover {
+  background: #0b5ed7;
+  border-color: transparent;
+}
+
+/* Message layout */
+.message {
+  display: flex;
+  gap: 0;
+  padding: 16px 32px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.message-user {
+  background: #1e1e1e;
+}
+
+.message-assistant {
+  background: #1a1a1a;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-gutter {
+  width: 40px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.message-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.avatar-user {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.avatar-assistant {
+  background: #333;
+  color: #ccc;
+}
+
+.message-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.message-role {
+  font-size: 13px;
+  font-weight: 600;
+  color: #999;
+}
+
+.typing-indicator {
+  width: 6px;
+  height: 6px;
+  background: #0d6efd;
+  border-radius: 50%;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Message blocks */
+.message-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Text block */
+.block-text {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.block-text.thinking {
+  color: #666;
+  font-style: italic;
+}
+
+.block-text p {
+  margin: 0 0 8px 0;
+}
+
+.block-text p:last-child {
+  margin-bottom: 0;
+}
+
+.block-text code {
+  background: #2a2a2a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 12px;
+}
+
+.block-text pre {
+  margin: 8px 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.block-text pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* Tool call block - inline in message flow */
+.block-tool-call {
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 13px;
+  background: #1e1e1e;
+}
+
+.tool-call-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.tool-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.tool-status-calling .tool-icon {
+  background: #ffb74d33;
+  color: #ffb74d;
+}
+
+.tool-status-completed .tool-icon {
+  background: #28a74533;
+  color: #28a745;
+}
+
+.tool-status-failed .tool-icon {
+  background: #dc354533;
+  color: #dc3545;
+}
+
+.tool-name {
+  flex: 1;
+  font-weight: 500;
+  color: #ccc;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+}
+
+.tool-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ffb74d33;
+  border-top-color: #ffb74d;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-left: auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.tool-check {
+  color: #28a745;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.tool-error {
+  color: #dc3545;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.tool-duration {
+  font-size: 11px;
+  color: #777;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.tool-result {
+  padding: 8px 12px;
+  border-top: 1px solid #2a2a2a;
+  background: #161616;
+}
+
+.tool-result pre {
+  margin: 0;
+  font-size: 11px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: #999;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.tool-expand {
+  color: #666;
+  font-size: 10px;
+  font-family: monospace;
+  font-weight: 700;
+}
+
+.tool-call-detail {
+  border-top: 1px solid #2a2a2a;
+  background: #161616;
+}
+
+.tool-arguments {
+  padding: 8px 12px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.tool-arguments pre {
+  margin: 0;
+  font-size: 11px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: #b0b0b0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Turn end block */
+.block-turn-end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  color: #555;
+  font-size: 11px;
+}
+
+.turn-divider {
+  flex: 1;
+  height: 1px;
+  background: #2a2a2a;
+}
+
+.turn-label {
+  white-space: nowrap;
+}
+
+.turn-duration {
+  font-size: 11px;
+  color: #666;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  white-space: nowrap;
+}
+
+/* Input area */
+.chat-input-container {
+  padding: 12px 32px 16px;
+  background: #1a1a1a;
+  border-top: 1px solid #2a2a2a;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 8px 12px;
+  transition: border-color 0.15s;
+}
+
+.chat-input:focus-within {
+  border-color: #0d6efd;
+}
+
+.chat-input textarea {
+  flex: 1;
+  padding: 4px 0;
+  background: transparent;
+  border: none;
+  color: #e0e0e0;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  max-height: 120px;
+  line-height: 1.5;
+}
+
+.chat-input textarea::placeholder {
+  color: #555;
+}
+
+.chat-input textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-send {
+  padding: 6px 16px;
+  background: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.btn-send:hover:not(:disabled) {
+  background: #0b5ed7;
+  border-color: transparent;
+}
+
+.btn-send:disabled {
+  background: #333;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Scrollbar */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* File change block */
+.block-file-change {
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 13px;
+  background: #1e1e1e;
+}
+
+.file-change-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.file-change-header:hover {
+  background: #252525;
+}
+
+.file-change-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.change-icon-create {
+  background: #28a74533;
+  color: #28a745;
+}
+
+.change-icon-modify {
+  background: #ffb74d33;
+  color: #ffb74d;
+}
+
+.change-icon-delete {
+  background: #dc354533;
+  color: #dc3545;
+}
+
+.file-change-name {
+  font-weight: 500;
+  color: #ccc;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+}
+
+.file-change-label {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 500;
+  color: #777;
+}
+
+.change-create .file-change-label {
+  color: #28a745;
+}
+
+.change-modify .file-change-label {
+  color: #ffb74d;
+}
+
+.change-delete .file-change-label {
+  color: #dc3545;
+}
+
+.file-change-expand {
+  font-size: 10px;
+  color: #666;
+  font-family: monospace;
+  margin-left: 4px;
+}
+
+.file-change-diff {
+  padding: 8px 12px;
+  border-top: 1px solid #2a2a2a;
+  background: #161616;
+}
+
+.file-change-diff pre {
+  margin: 0;
+  font-size: 11px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: #999;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Color-coded diff lines */
+.diff-content {
+  margin: 0;
+  font-size: 11px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.diff-line {
+  color: #999;
+  padding: 0 4px;
+}
+
+.diff-add {
+  color: #56d364;
+  background: #28a74512;
+}
+
+.diff-del {
+  color: #f85149;
+  background: #dc354512;
+}
+
+.diff-hunk {
+  color: #58a6ff;
+}
+
+/* Clickable file paths */
+.clickable-path {
+  cursor: pointer;
+  color: #58a6ff;
+  text-decoration: underline;
+  text-decoration-color: #58a6ff44;
+  text-underline-offset: 2px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.clickable-path:hover {
+  color: #79b8ff;
+  text-decoration-color: #79b8ff;
+}
+
+/* Slash command menu */
+.slash-menu {
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.slash-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.slash-menu-item:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.slash-menu-item:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+.slash-menu-item:only-child {
+  border-radius: 8px;
+}
+
+.slash-menu-item-active {
+  background: #333;
+}
+
+.slash-menu-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.slash-menu-badge.badge-agent {
+  background: #0d6efd22;
+  color: #0d6efd;
+}
+
+.slash-menu-badge.badge-skill {
+  background: #28a74522;
+  color: #28a745;
+}
+
+.slash-menu-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e0e0e0;
+  white-space: nowrap;
+}
+
+.slash-menu-desc {
+  font-size: 12px;
+  color: #777;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* Inline agent/skill tag chip inside input */
+.input-agent-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: #0d6efd22;
+  border: 1px solid #0d6efd44;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #58a6ff;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+.input-agent-tag-icon {
+  color: #0d6efd;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.input-agent-tag-remove {
+  background: none;
+  border: none;
+  color: #58a6ff;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0 2px;
+  margin-left: 2px;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+  line-height: 1;
+}
+
+.input-agent-tag-remove:hover {
+  opacity: 1;
+}
+
+.input-skill-tag {
+  background: #28a74522;
+  border-color: #28a74544;
+  color: #56d364;
+}
+
+.input-skill-tag .input-agent-tag-icon {
+  color: #28a745;
+}
+
+.input-skill-tag .input-agent-tag-remove {
+  color: #56d364;
+}
+
+.input-command-tag {
+  background: #fd7e1422;
+  border-color: #fd7e1444;
+  color: #fd9a47;
+}
+
+.input-command-tag .input-agent-tag-icon {
+  color: #fd7e14;
+}
+
+.input-command-tag .input-agent-tag-remove {
+  color: #fd9a47;
+}
+
+.slash-menu-badge.badge-command {
+  background: #fd7e1422;
+  color: #fd7e14;
+}
+
+/* Agent dropdown in input area */
+/* Agent picker button */
+.agent-dropdown-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.agent-picker-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #0d6efd;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.agent-picker-btn:hover:not(:disabled) {
+  background: #0d6efd22;
+  border-color: #0d6efd44;
+}
+
+.agent-picker-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Agent dropdown menu */
+.agent-dropdown-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  min-width: 220px;
+  max-width: 320px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  z-index: 100;
+  padding: 4px;
+}
+
+.agent-dropdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.agent-dropdown-item:hover {
+  background: #2a2a2a;
+}
+
+.agent-dropdown-item-active {
+  background: #0d6efd22;
+}
+
+.agent-dropdown-item-active:hover {
+  background: #0d6efd33;
+}
+
+.agent-dropdown-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e0e0e0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent-dropdown-desc {
+  font-size: 11px;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent-dropdown-default .agent-dropdown-name {
+  color: #888;
+  font-style: italic;
+}
+
+/* Make agent tag in input clickable for dropdown */
+.agent-dropdown-wrapper .input-agent-tag {
+  cursor: pointer;
+}
+
+.agent-dropdown-wrapper .input-agent-tag:hover {
+  border-color: #0d6efd88;
+}
+
+/* Cancel button */
+.btn-cancel {
+  background: #dc3545 !important;
+}
+
+.btn-cancel:hover {
+  background: #c82333 !important;
+}
+
+/* Thinking block timer */
+.block-text.thinking .tool-duration {
+  margin-left: 8px;
+  font-style: normal;
+}
+
+/* @ file mention menu */
+.at-menu {
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.at-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.at-menu-item:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.at-menu-item:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+.at-menu-item:only-child {
+  border-radius: 8px;
+}
+
+.at-menu-item-active {
+  background: #333;
+}
+
+.at-menu-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  background: #0d9e7822;
+  color: #0d9e78;
+}
+
+.at-menu-path {
+  font-size: 13px;
+  font-weight: 400;
+  color: #ccc;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* File mention chip in input */
+.input-file-tag {
+  background: #0d9e7822;
+  border-color: #0d9e7844;
+  color: #0d9e78;
+}
+
+.input-file-tag .input-agent-tag-icon {
+  color: #0d9e78;
+}
+
+.input-file-tag .input-agent-tag-remove {
+  color: #0d9e78;
+}
+
+/* File mention chip in message bubbles */
+.mention-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: #0d9e7818;
+  border: 1px solid #0d9e7833;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: #0d9e78;
+  cursor: pointer;
+  margin-right: 6px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+
+.mention-chip:hover {
+  background: #0d9e7830;
+}
+
+/* Group file mention chips in message */
+.mention-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+/* Undo file changes button */
+.btn-undo {
+  margin-top: 8px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffb74d;
+  background: #ffb74d18;
+  border: 1px solid #ffb74d33;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-undo:hover {
+  background: #ffb74d30;
+}
+
+/* Pasted image preview area */
+.pasted-images-preview {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.pasted-image-thumb {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #3a3f47;
+}
+
+.pasted-image-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pasted-image-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pasted-image-remove:hover {
+  background: rgba(220, 50, 50, 0.8);
+}
+
+/* Image in message bubble */
+.message-image {
+  max-width: 400px;
+  max-height: 300px;
+  border-radius: 8px;
+  margin: 4px 0;
+}
+
+/* # MCP tool menu — mirrors .at-menu */
+.hash-menu {
+  background: #252525;
+  border: 1px solid #333;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.hash-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.hash-menu-item:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.hash-menu-item:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+.hash-menu-item:only-child {
+  border-radius: 8px;
+}
+
+.hash-menu-item-active {
+  background: #333;
+}
+
+.hash-menu-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  background: #26a69a22;
+  color: #26a69a;
+}
+
+.hash-menu-name {
+  font-size: 13px;
+  font-weight: 400;
+  color: #ccc;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* MCP tool chip in input */
+.input-mcp-tag {
+  background: #26a69a22;
+  border-color: #26a69a44;
+  color: #26a69a;
+}
+
+.input-mcp-tag .input-agent-tag-icon {
+  color: #26a69a;
+}
+
+.input-mcp-tag .input-agent-tag-remove {
+  color: #26a69a;
+}
+
+/* MCP tool mention chip in message bubbles */
+.mention-chip-tool {
+  background: #26a69a18;
+  border-color: #26a69a33;
+  color: #26a69a;
+}
+
+.mention-chip-tool:hover {
+  background: #26a69a30;
+}

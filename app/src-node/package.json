@@ -1,0 +1,24 @@
+{
+  "name": "copilot-app-sidecar",
+  "version": "0.1.0",
+  "description": "Node.js sidecar for Copilot App - GitHub Copilot SDK wrapper",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "keywords": ["copilot", "sidecar", "tauri"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@github/copilot-sdk": "latest",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.0"
+  }
+}
