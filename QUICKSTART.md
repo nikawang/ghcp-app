@@ -112,6 +112,43 @@ npm run tauri dev
 
 ---
 
+## 登录与认证
+
+应用启动后需要完成两步认证才能正常使用：**连接**（建立 Sidecar 通信）和**登录**（GitHub 账号授权）。
+
+### 方式一：GitHub Token 连接（推荐）
+
+1. 在 GitHub 网页上生成 Personal Access Token：
+   - 进入 [GitHub Settings > Developer settings > Personal access tokens](https://github.com/settings/tokens)
+   - 点击 **Generate new token (classic)**
+   - 勾选 `copilot` scope
+   - 生成并复制 Token
+2. 在应用侧边栏点击 **Enter Token** 按钮
+3. 在弹出的输入框中粘贴 Token，按 Enter 确认
+4. 连接成功后状态指示灯变绿
+
+Token 会保存在本地，下次启动自动重连。
+
+### 方式二：OAuth Device Code 登录
+
+1. 在侧边栏点击 **Login (OAuth)** 按钮
+2. 应用会显示一个 Device Code 和 GitHub 授权链接
+3. 在浏览器中打开链接，输入 Device Code 完成授权
+4. 授权完成后应用自动完成登录，侧边栏显示用户名
+
+### 企业用户（SSO）
+
+如果你的 GitHub Organization 配置了 SAML SSO：
+- 使用上述任一方式登录后，Token 会自动继承你的 SSO 会话
+- 确保你的 Token 已对目标 Organization [授权 SSO](https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-saml-single-sign-on/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on)
+- 管理员在 GitHub Organization 后台统一管理 Copilot 席位分配
+
+### 断开连接
+
+点击侧边栏的 **Disconnect** 按钮可断开连接并清除已保存的 Token。
+
+---
+
 ## 常见问题
 
 | 问题 | 原因 | 解决方案 |
