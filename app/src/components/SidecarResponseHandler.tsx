@@ -1,15 +1,83 @@
 import { useEffect } from 'react';
-import { useChatStore } from '../store/chatStore';
-import { listenSidecarMessages, listAgents, listSkills, listCommands, getModels } from '../utils/tauri';
+import { useChatStore, buildMCPServersConfig } from '../store/chatStore';
+import { listenSidecarMessages, listAgents, listSkills, listCommands, getModels, initializeCopilot, loadSettings } from '../utils/tauri';
 
 /**
  * Always-mounted component that listens for sidecar response messages.
  * Handles responses that should work regardless of which page is currently shown
  * (e.g., fetch_registries, download_plugin, list_agents, list_skills, etc.)
  *
+ * Also triggers auto-connect when the sidecar becomes ready.
  * ChatView still has its own listener for streaming events (type === 'event').
  */
+
+/** Auto-connect: initialize Copilot SDK as soon as sidecar is ready and credentials exist */
+function doAutoConnect() {
+  const store = useChatStore.getState();
+  if (store.isInitialized) {
+    console.log('[AutoConnect] Already initialized, skipping');
+    return;
+  }
+  const { settings, loginStatus } = store;
+  const hasCredentials = settings.githubToken || loginStatus.loggedIn;
+  console.log('[AutoConnect] hasCredentials:', hasCredentials, 'loggedIn:', loginStatus.loggedIn, 'token:', !!settings.githubToken);
+  if (!hasCredentials) {
+    console.log('[AutoConnect] No saved credentials, skipping auto-connect');
+    return;
+  }
+  // Ensure a thread exists
+  if (!store.currentThreadId) {
+    store.createThread(settings.projectPath);
+  }
+  const currentThread = store.threads.find(t => t.id === store.currentThreadId);
+  const projectPath = currentThread?.projectPath || settings.projectPath;
+  console.log('[AutoConnect] Auto-connecting with path:', projectPath);
+  initializeCopilot(
+    projectPath,
+    settings.githubToken || undefined,
+    settings.agentDirs.length > 0 ? settings.agentDirs : undefined,
+    settings.skillDirs.length > 0 ? settings.skillDirs : undefined,
+    buildMCPServersConfig(settings.mcpServers),
+  ).then(reqId => {
+    useChatStore.getState().trackRequest(reqId, 'initialize');
+    console.log('[AutoConnect] initializeCopilot sent, reqId:', reqId);
+  }).catch(err => console.error('[AutoConnect] initializeCopilot failed:', err));
+}
+
+function tryAutoConnect() {
+  if (useChatStore.persist.hasHydrated()) {
+    doAutoConnect();
+  } else {
+    useChatStore.persist.onFinishHydration(() => {
+      doAutoConnect();
+    });
+  }
+}
+
 export function SidecarResponseHandler() {
+  // Load settings and trigger auto-connect on mount.
+  // The sidecar is spawned during Rust setup() before the webview loads,
+  // so by the time React mounts, the sidecar is already ready.
+  // We cannot rely on catching the sidecar.ready event because it fires
+  // before the frontend listener is registered.
+  useEffect(() => {
+    loadSettings()
+      .then(reqId => useChatStore.getState().trackRequest(reqId, 'load_settings'))
+      .catch(() => {});
+
+    // Auto-connect immediately on mount (sidecar is already running)
+    // Try immediately, and also after a short delay in case hydration
+    // or sidecar readiness needs a moment
+    tryAutoConnect();
+    const retryTimer = setTimeout(() => {
+      if (!useChatStore.getState().isInitialized) {
+        console.log('[AutoConnect] Retry after 1.5s...');
+        doAutoConnect();
+      }
+    }, 1500);
+    return () => clearTimeout(retryTimer);
+  }, []);
+
   useEffect(() => {
     let unlisten: (() => void) | null = null;
     let cancelled = false;
@@ -17,6 +85,14 @@ export function SidecarResponseHandler() {
     const setup = async () => {
       const fn = await listenSidecarMessages((message) => {
         if (cancelled) return;
+
+        // Listen for sidecar.ready event to trigger auto-connect
+        if (message.type === 'event' && message.method === 'sidecar.ready') {
+          console.log('[SidecarResponseHandler] Sidecar ready, triggering auto-connect');
+          tryAutoConnect();
+          return;
+        }
+
         if (message.type !== 'response') return;
 
         const store = useChatStore.getState();

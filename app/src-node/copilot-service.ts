@@ -12,6 +12,43 @@ const logger = createLogger('copilot-service');
 const __filename_esm = fileURLToPath(import.meta.url);
 const __dirname_esm = path.dirname(__filename_esm);
 
+/**
+ * Resolve the copilot CLI binary path.
+ * Checks COPILOT_CLI_PATH env, then the platform-specific native binary in
+ * node_modules, then local node_modules/.bin, then falls back to 'copilot' (global).
+ *
+ * On Windows the SDK spawns the binary directly (no shell), so we must point to
+ * the real .exe rather than a .cmd shim.
+ */
+function resolveCopilotCliPath(): string {
+  if (process.env.COPILOT_CLI_PATH) {
+    return process.env.COPILOT_CLI_PATH;
+  }
+
+  // Search node_modules in __dirname and parent (handles running from dist/ subdirectory)
+  const searchDirs = [__dirname_esm, path.resolve(__dirname_esm, '..')];
+  const nativePkg = `@github/copilot-${process.platform}-${process.arch}`;
+  const nativeBinName = process.platform === 'win32' ? 'copilot.exe' : 'copilot';
+
+  // Prefer the platform-specific native binary (e.g. @github/copilot-win32-arm64/copilot.exe)
+  for (const dir of searchDirs) {
+    const nativeBin = path.join(dir, 'node_modules', nativePkg, nativeBinName);
+    if (fs.existsSync(nativeBin)) {
+      return nativeBin;
+    }
+  }
+
+  // Fallback: .bin shim (use .cmd on Windows for shell-based callers like execSync)
+  for (const dir of searchDirs) {
+    const localBin = path.join(dir, 'node_modules', '.bin', process.platform === 'win32' ? 'copilot.cmd' : 'copilot');
+    if (fs.existsSync(localBin)) {
+      return localBin;
+    }
+  }
+
+  return 'copilot';
+}
+
 // Dedicated diagnostic log for SDK events (easy to tail -f)
 const DIAG_LOG = path.join(os.tmpdir(), 'copilot-sdk-events.log');
 function diagLog(msg: string) {
@@ -217,12 +254,13 @@ export class CopilotService {
   async login(onEvent?: (event: { type: string; data: any }) => void): Promise<{ success: boolean; message: string }> {
     try {
       logger.info('Starting Copilot CLI login...');
-      const cliPath = process.env.COPILOT_CLI_PATH || 'copilot';
+      const cliPath = resolveCopilotCliPath();
 
       return new Promise((resolve, reject) => {
         const child = spawn(cliPath, ['login'], {
           stdio: ['pipe', 'pipe', 'pipe'],
           timeout: 120000,
+          shell: process.platform === 'win32',
         });
 
         let stdout = '';
@@ -288,8 +326,8 @@ export class CopilotService {
    */
   async getLoginStatus(): Promise<{ loggedIn: boolean; username?: string }> {
     try {
-      const cliPath = process.env.COPILOT_CLI_PATH || 'copilot';
-      const output = execSync(`${cliPath} auth status 2>&1`, {
+      const cliPath = resolveCopilotCliPath();
+      const output = execSync(`"${cliPath}" auth status 2>&1`, {
         encoding: 'utf-8',
         timeout: 10000,
       }).trim();
@@ -341,7 +379,7 @@ export class CopilotService {
 
       // 创建 CopilotClient 实例
       const clientOptions: any = {
-        cliPath: process.env.COPILOT_CLI_PATH || 'copilot',
+        cliPath: resolveCopilotCliPath(),
         cwd: cwd,
         logLevel: (process.env.LOG_LEVEL as any) || 'info',
         autoStart: true,
@@ -1283,8 +1321,8 @@ export class CopilotService {
 
     // Fallback: parse copilot --help
     try {
-      const cliPath = process.env.COPILOT_CLI_PATH || 'copilot';
-      const output = execSync(`${cliPath} --help 2>&1`, {
+      const cliPath = resolveCopilotCliPath();
+      const output = execSync(`"${cliPath}" --help 2>&1`, {
         encoding: 'utf-8',
         timeout: 10000,
       });
@@ -1306,8 +1344,8 @@ export class CopilotService {
    */
   async logout(): Promise<{ success: boolean; message: string }> {
     try {
-      const cliPath = process.env.COPILOT_CLI_PATH || 'copilot';
-      const output = execSync(`${cliPath} logout 2>&1`, {
+      const cliPath = resolveCopilotCliPath();
+      const output = execSync(`"${cliPath}" logout 2>&1`, {
         encoding: 'utf-8',
         timeout: 10000,
       });

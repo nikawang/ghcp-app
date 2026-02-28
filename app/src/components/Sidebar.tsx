@@ -31,7 +31,28 @@ export function Sidebar() {
   const [tokenError, setTokenError] = useState('');
   const [connecting, setConnecting] = useState(false);
 
-  const handleConnect = () => {
+  const handleConnect = async () => {
+    // If we already have a saved token, reconnect directly without prompting
+    if (settings.githubToken) {
+      setConnecting(true);
+      try {
+        await initializeCopilot(
+          settings.projectPath,
+          settings.githubToken,
+          settings.agentDirs.length > 0 ? settings.agentDirs : undefined,
+          settings.skillDirs.length > 0 ? settings.skillDirs : undefined,
+          buildMCPServersConfig(settings.mcpServers),
+        );
+      } catch (error: any) {
+        console.error('[Sidebar] Reconnect failed, showing token input:', error);
+        setShowTokenInput(true);
+        setTokenError(error?.message || 'Reconnect failed — enter a new token');
+      } finally {
+        setConnecting(false);
+      }
+      return;
+    }
+    // No saved token — show token input dialog
     setShowTokenInput(true);
     setTokenError('');
   };
@@ -247,8 +268,8 @@ export function Sidebar() {
 
       <div className="sidebar-footer">
         {!isInitialized && !showTokenInput && (
-          <button className="sidebar-btn btn-connect" onClick={handleConnect}>
-            Connect
+          <button className="sidebar-btn btn-connect" onClick={handleConnect} disabled={connecting}>
+            {connecting ? 'Connecting...' : settings.githubToken ? 'Reconnect' : 'Enter Token'}
           </button>
         )}
         {isInitialized && (

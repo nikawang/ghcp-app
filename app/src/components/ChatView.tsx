@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { useChatStore, buildMCPServersConfig } from '../store/chatStore';
-import { sendMessage, listenSidecarMessages, initializeCopilot, openFileInEditor, getModels, listAgents, listSkills, listCommands, loadSettings, cancelMessage, listFiles, undoChanges } from '../utils/tauri';
+import { sendMessage, listenSidecarMessages, initializeCopilot, openFileInEditor, getModels, listAgents, listSkills, listCommands, cancelMessage, listFiles, undoChanges } from '../utils/tauri';
 import { IPCMessage, Message, MessageBlock } from '../types';
 import './ChatView.css';
 
@@ -603,50 +603,8 @@ export function ChatView() {
     };
   }, []);
 
-  // Load settings.json on mount and merge with localStorage cache
-  useEffect(() => {
-    loadSettings()
-      .then((reqId) => pendingRequests.current.set(reqId, 'load_settings'))
-      .catch(() => {});
-  }, []);
-
-  // Auto-connect on startup if saved credentials exist (must wait for Zustand persist hydration)
-  useEffect(() => {
-    const doAutoConnect = () => {
-      const store = useChatStore.getState();
-      if (!store.isInitialized) {
-        const { settings, loginStatus, currentThreadId } = store;
-        const hasCredentials = settings.githubToken || loginStatus.loggedIn;
-        if (hasCredentials) {
-          // Ensure a thread exists for auto-connect
-          if (!currentThreadId) {
-            store.createThread(settings.projectPath);
-          }
-          // Use the current thread's projectPath, falling back to settings default
-          const currentThread = store.threads.find(t => t.id === store.currentThreadId);
-          const projectPath = currentThread?.projectPath || settings.projectPath;
-          initializeCopilot(
-            projectPath,
-            settings.githubToken || undefined,
-            settings.agentDirs.length > 0 ? settings.agentDirs : undefined,
-            settings.skillDirs.length > 0 ? settings.skillDirs : undefined,
-            buildMCPServersConfig(settings.mcpServers),
-          ).then(reqId => {
-            pendingRequests.current.set(reqId, 'initialize');
-          }).catch(err => console.error('[ChatView] Auto-connect failed:', err));
-        }
-      }
-    };
-
-    if (useChatStore.persist.hasHydrated()) {
-      doAutoConnect();
-    } else {
-      const unsub = useChatStore.persist.onFinishHydration(() => {
-        doAutoConnect();
-      });
-      return () => unsub();
-    }
-  }, []);
+  // Auto-connect & load_settings are handled by SidecarResponseHandler (always-mounted).
+  // ChatView only handles streaming events and local request tracking.
 
   const handleCopilotEvent = (message: IPCMessage) => {
     if (message.method !== 'copilot.event') return;

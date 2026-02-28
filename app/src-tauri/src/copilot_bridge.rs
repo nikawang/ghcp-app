@@ -60,23 +60,34 @@ impl CopilotBridge {
         // 获取 sidecar 脚本路径
         // CARGO_MANIFEST_DIR 在编译时指向 src-tauri/，上一级就是 app/
         let manifest_dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-        let sidecar_path = manifest_dir
+        let sidecar_dir = manifest_dir
             .parent()
             .unwrap()
-            .join("src-node")
-            .join("index.ts");
+            .join("src-node");
+
+        // Prefer pre-compiled dist/index.js (fast startup) over tsx (slow JIT)
+        let (sidecar_path, use_tsx) = {
+            let compiled = sidecar_dir.join("dist").join("index.js");
+            if compiled.exists() {
+                (compiled, false)
+            } else {
+                let source = sidecar_dir.join("index.ts");
+                (source, true)
+            }
+        };
 
         if !sidecar_path.exists() {
             return Err(format!("Sidecar script not found: {:?}", sidecar_path));
         }
 
-        println!("[CopilotBridge] Sidecar path: {:?}", sidecar_path);
+        println!("[CopilotBridge] Sidecar path: {:?} (tsx: {})", sidecar_path, use_tsx);
 
         // 启动子进程
-        let sidecar_dir = sidecar_path.parent().unwrap().to_path_buf();
-        let mut child = Command::new(node_bin)
-            .arg("--import")
-            .arg("tsx")
+        let mut cmd = Command::new(node_bin);
+        if use_tsx {
+            cmd.arg("--import").arg("tsx");
+        }
+        let mut child = cmd
             .arg(&sidecar_path)
             .current_dir(&sidecar_dir)
             .stdin(Stdio::piped())

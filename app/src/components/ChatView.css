@@ -426,6 +426,7 @@
 
 .chat-input {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   align-items: center;
   background: #252525;
@@ -441,6 +442,8 @@
 
 .chat-input textarea {
   flex: 1;
+  min-width: 120px;
+  min-height: 32px;
   padding: 4px 0;
   background: transparent;
   border: none;
@@ -474,6 +477,10 @@
   transition: background 0.15s;
   white-space: nowrap;
   box-shadow: none;
+  position: relative;
+  z-index: 2;
+  min-height: 32px;
+  flex-shrink: 0;
 }
 
 .btn-send:hover:not(:disabled) {
@@ -721,6 +728,8 @@
 
 /* Inline agent/skill tag chip inside input */
 .input-agent-tag {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -797,15 +806,20 @@
 .agent-dropdown-wrapper {
   position: relative;
   flex-shrink: 0;
+  z-index: 2;
 }
 
 .agent-picker-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
   padding: 0;
+  position: relative;
+  z-index: 2;
   background: #1e1e1e;
   border: 1px solid #333;
   border-radius: 6px;
