@@ -106,6 +106,10 @@ export async function undoChanges(): Promise<string> {
   return await invoke<string>('undo_changes');
 }
 
+export async function listMcpTools(): Promise<string> {
+  return await invoke<string>('list_mcp_tools');
+}
+
 export async function listenSidecarMessages(
   callback: (message: IPCMessage) => void
 ): Promise<() => void> {

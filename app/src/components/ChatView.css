@@ -1109,14 +1109,14 @@
   border: 1px solid #333;
   border-radius: 8px;
   margin-bottom: 6px;
-  max-height: 240px;
+  max-height: 300px;
   overflow-y: auto;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
 .hash-menu-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   padding: 8px 12px;
   cursor: pointer;
@@ -1149,14 +1149,31 @@
   flex-shrink: 0;
   background: #26a69a22;
   color: #26a69a;
+  margin-top: 2px;
+}
+
+.hash-menu-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
 }
 
 .hash-menu-name {
-  font-size: 13px;
-  font-weight: 400;
+  font-weight: 500;
   color: #ccc;
   font-family: 'SF Mono', 'Fira Code', monospace;
   font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.hash-menu-desc {
+  font-size: 11px;
+  color: #888;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

@@ -1,4 +1,7 @@
 import { CopilotClient } from '@github/copilot-sdk';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { SSEClientTransport } from '@modelcontextprotocol/sdk/client/sse.js';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
@@ -1785,6 +1788,71 @@ export class CopilotService {
     const settingsPath = path.join(root, 'settings.json');
     if (!fs.existsSync(settingsPath)) return {};
     return JSON.parse(fs.readFileSync(settingsPath, 'utf-8'));
+  }
+
+  /**
+   * List tools from all configured MCP servers by connecting to each one.
+   * Returns a flat array of { serverName, toolName, description }.
+   */
+  async listMcpTools(): Promise<{ serverName: string; toolName: string; description: string }[]> {
+    const allMcpServers = { ...this.mcpServers };
+    const results: { serverName: string; toolName: string; description: string }[] = [];
+
+    for (const [serverName, config] of Object.entries(allMcpServers)) {
+      try {
+        logger.info(`Discovering tools from MCP server: ${serverName}`);
+        const tools = await this.discoverMcpServerTools(serverName, config);
+        results.push(...tools);
+        logger.info(`Found ${tools.length} tools from ${serverName}`);
+      } catch (err: any) {
+        logger.error(`Failed to discover tools from ${serverName}:`, err.message);
+      }
+    }
+
+    return results;
+  }
+
+  /**
+   * Connect to a single MCP server and list its tools.
+   */
+  private async discoverMcpServerTools(
+    serverName: string,
+    config: any,
+  ): Promise<{ serverName: string; toolName: string; description: string }[]> {
+    const client = new Client({ name: 'copilot-app', version: '0.1.0' });
+    let transport: any;
+
+    try {
+      if (config.type === 'http' && config.url) {
+        // Remote SSE-based MCP server
+        const url = new URL(config.url);
+        transport = new SSEClientTransport(url);
+      } else {
+        // Local stdio-based MCP server
+        const command = config.command;
+        const args = config.args || [];
+        const env = { ...process.env, ...(config.env || {}) } as Record<string, string>;
+        const cwd = config.cwd || this.projectPath || undefined;
+
+        transport = new StdioClientTransport({ command, args, env, cwd });
+      }
+
+      await client.connect(transport);
+
+      const result = await client.listTools();
+      const tools = (result.tools || []).map((tool: any) => ({
+        serverName,
+        toolName: tool.name,
+        description: tool.description || '',
+      }));
+
+      await client.close();
+      return tools;
+    } catch (err) {
+      // Ensure cleanup on error
+      try { await client.close(); } catch { /* ignore */ }
+      throw err;
+    }
   }
 
   /**

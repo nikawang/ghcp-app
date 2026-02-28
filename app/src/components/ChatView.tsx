@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { useChatStore, buildMCPServersConfig } from '../store/chatStore';
-import { sendMessage, listenSidecarMessages, initializeCopilot, openFileInEditor, getModels, listAgents, listSkills, listCommands, cancelMessage, listFiles, undoChanges } from '../utils/tauri';
+import { sendMessage, listenSidecarMessages, initializeCopilot, openFileInEditor, getModels, listAgents, listSkills, listCommands, cancelMessage, listFiles, undoChanges, listMcpTools } from '../utils/tauri';
 import { IPCMessage, Message, MessageBlock } from '../types';
 import './ChatView.css';
 
@@ -346,6 +346,8 @@ export function ChatView() {
     taskStartedAt,
     projectFiles,
     projectFilesLoaded,
+    discoveredMcpTools,
+    mcpToolsLoaded,
   } = useChatStore();
 
   // Derive the active thread's projectPath (falls back to global settings)
@@ -435,24 +437,24 @@ export function ChatView() {
 
   const hashItems = useMemo(() => {
     if (hashQuery === null) return [];
-    const items: { serverName: string; toolName: string; label: string }[] = [];
-    for (const server of settings.mcpServers) {
-      if (server.tools.length === 1 && server.tools[0] === '*') {
-        items.push({ serverName: server.name, toolName: '*', label: `${server.name} (all tools)` });
-      } else {
-        for (const tool of server.tools) {
-          items.push({ serverName: server.name, toolName: tool, label: `${server.name}/${tool}` });
-        }
-      }
+    const items: { serverName: string; toolName: string; label: string; description: string }[] = [];
+    for (const tool of discoveredMcpTools) {
+      items.push({
+        serverName: tool.serverName,
+        toolName: tool.toolName,
+        label: `${tool.serverName}/${tool.toolName}`,
+        description: tool.description,
+      });
     }
     if (!hashQuery) return items;
     return items.filter(item =>
       item.label.toLowerCase().includes(hashQuery) ||
-      item.toolName.toLowerCase().includes(hashQuery)
+      item.toolName.toLowerCase().includes(hashQuery) ||
+      item.description.toLowerCase().includes(hashQuery)
     );
-  }, [hashQuery, settings.mcpServers]);
+  }, [hashQuery, discoveredMcpTools]);
 
-  const showHashMenu = hashQuery !== null && hashItems.length > 0;
+  const showHashMenu = hashQuery !== null && (hashItems.length > 0 || (!mcpToolsLoaded && settings.mcpServers.length > 0));
 
   // Fetch project files on first @ keystroke
   useEffect(() => {
@@ -462,6 +464,15 @@ export function ChatView() {
       }).catch(err => console.error('[ChatView] Failed to list files:', err));
     }
   }, [atQuery !== null, projectFilesLoaded, isInitialized]);
+
+  // Fetch MCP tools on first # keystroke
+  useEffect(() => {
+    if (hashQuery !== null && !mcpToolsLoaded && isInitialized && settings.mcpServers.length > 0) {
+      listMcpTools().then(reqId => {
+        pendingRequests.current.set(reqId, 'list_mcp_tools');
+      }).catch(err => console.error('[ChatView] Failed to list MCP tools:', err));
+    }
+  }, [hashQuery !== null, mcpToolsLoaded, isInitialized, settings.mcpServers.length]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -559,6 +570,10 @@ export function ChatView() {
           // Handle list_files response
           if (requestType === 'list_files' && Array.isArray(message.result)) {
             useChatStore.getState().setProjectFiles(message.result);
+          }
+          // Handle list_mcp_tools response
+          if (requestType === 'list_mcp_tools' && Array.isArray(message.result)) {
+            useChatStore.getState().setDiscoveredMcpTools(message.result);
           }
           // Handle undo_changes response
           if (requestType === 'undo_changes' && message.result?.success) {
@@ -1101,6 +1116,12 @@ export function ChatView() {
         {/* # MCP tool menu */}
         {showHashMenu && (
           <div className="hash-menu">
+            {!mcpToolsLoaded && (
+              <div className="hash-menu-item">
+                <span className="hash-menu-badge">MCP</span>
+                <span className="hash-menu-name" style={{ color: '#888' }}>Discovering tools...</span>
+              </div>
+            )}
             {hashItems.map((item, i) => (
               <div
                 key={item.label}
@@ -1108,8 +1129,11 @@ export function ChatView() {
                 onClick={() => handleHashSelect(item)}
                 onMouseEnter={() => setHashMenuIndex(i)}
               >
-                <span className="hash-menu-badge">MCP</span>
-                <span className="hash-menu-name">{item.label}</span>
+                <span className="hash-menu-badge">{item.serverName}</span>
+                <div className="hash-menu-info">
+                  <span className="hash-menu-name">{item.toolName}</span>
+                  {item.description && <span className="hash-menu-desc">{item.description}</span>}
+                </div>
               </div>
             ))}
           </div>

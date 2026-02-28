@@ -320,3 +320,14 @@ pub fn undo_changes(state: State<'_, AppState>) -> Result<String, String> {
 
     Ok(request_id)
 }
+
+/// 列出 MCP 服务器的所有可用 tools
+#[tauri::command]
+pub fn list_mcp_tools(state: State<'_, AppState>) -> Result<String, String> {
+    println!("[Command] list_mcp_tools called");
+
+    let bridge = state.bridge.lock().unwrap();
+    let request_id = bridge.send_request("list_mcp_tools", None)?;
+
+    Ok(request_id)
+}

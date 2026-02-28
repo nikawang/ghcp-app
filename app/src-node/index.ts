@@ -184,6 +184,10 @@ class SidecarBridge {
           result = await this.copilotService.listProjectFiles();
           break;
 
+        case 'list_mcp_tools':
+          result = await this.copilotService.listMcpTools();
+          break;
+
         case 'undo_changes':
           result = await this.copilotService.undoFileChanges();
           break;

@@ -61,6 +61,7 @@ pub fn run() {
             commands::list_commands,
             commands::list_files,
             commands::undo_changes,
+            commands::list_mcp_tools,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

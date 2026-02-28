@@ -87,6 +87,8 @@ interface ChatState {
   taskStartedAt: number | null;
   projectFiles: string[];
   projectFilesLoaded: boolean;
+  discoveredMcpTools: { serverName: string; toolName: string; description: string }[];
+  mcpToolsLoaded: boolean;
 
   // Actions
   addUserMessage: (blocks: MessageBlock[]) => void;
@@ -125,6 +127,7 @@ interface ChatState {
   clearRequest: (requestId: string) => void;
   setShowNewThreadDialog: (show: boolean) => void;
   setProjectFiles: (files: string[]) => void;
+  setDiscoveredMcpTools: (tools: { serverName: string; toolName: string; description: string }[]) => void;
   createThread: (projectPath: string) => string;
   switchThread: (threadId: string) => void;
   deleteThread: (threadId: string) => void;
@@ -169,6 +172,8 @@ export const useChatStore = create<ChatState>()(
   taskStartedAt: null,
   projectFiles: [],
   projectFilesLoaded: false,
+  discoveredMcpTools: [],
+  mcpToolsLoaded: false,
 
   addUserMessage: (blocks) => {
     const state = get();
@@ -363,6 +368,8 @@ export const useChatStore = create<ChatState>()(
   updateSettings: (partial) => {
     set((state) => ({
       settings: { ...state.settings, ...partial },
+      // Reset discovered MCP tools when MCP server config changes
+      ...(partial.mcpServers ? { mcpToolsLoaded: false, discoveredMcpTools: [] } : {}),
     }));
     // Fire-and-forget sync marketplaceSources to settings.json for backend
     const { marketplaceSources } = get().settings;
@@ -413,6 +420,7 @@ export const useChatStore = create<ChatState>()(
     }),
   setShowNewThreadDialog: (show) => set({ showNewThreadDialog: show }),
   setProjectFiles: (files) => set({ projectFiles: files, projectFilesLoaded: true }),
+  setDiscoveredMcpTools: (tools) => set({ discoveredMcpTools: tools, mcpToolsLoaded: true }),
 
   createThread: (projectPath: string): string => {
     const state = get();
