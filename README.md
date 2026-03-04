@@ -10,6 +10,9 @@
 
 于是我们基于 `@github/copilot-sdk` 开发了这个桌面应用。它保留了 Claude Code 的核心交互习惯（`/` 命令、`@` 文件引用、`#` 工具选择），同时提供了独立的 GUI 体验，支持 macOS 和 Windows 双平台。
 
+<img width="2790" height="2112" alt="image" src="https://github.com/user-attachments/assets/a459d300-49d4-4426-8c49-8d352aea8b48" />
+
+
 ## 为什么选择 Copilot SDK
 
 ### 按请求计费，Agentic 场景下成本优势显著
@@ -42,16 +45,22 @@ GitHub Copilot 原生支持企业 SSO（SAML/OIDC），与企业现有的 Identi
 - 输入 `/` 打开统一的自动补全菜单，浏览已配置的 Agents、Skills 和 Commands
 - 选中后以标签形式显示在输入栏
 - 支持键盘导航和模糊搜索过滤
+<img width="2768" height="448" alt="image" src="https://github.com/user-attachments/assets/afc3ebd9-9526-453f-9f45-d86448e9cd82" />
+
 
 ### `@` 文件引用
 - 输入 `@` 搜索项目文件，支持模糊匹配
 - 可同时附加多个文件作为上下文
 - 文件内容作为参考材料发送给 AI
+<img width="2758" height="618" alt="image" src="https://github.com/user-attachments/assets/6e22df22-9dd6-453b-a52a-c3ac74146db4" />
+  
 
 ### `#` MCP 工具选择
 - 输入 `#` 浏览已配置的 MCP Server 工具
 - 引导 AI 使用指定的 MCP 工具完成任务
 - 支持单个工具选择或服务器级别的通配符
+<img width="2900" height="820" alt="image" src="https://github.com/user-attachments/assets/d5dfc7b4-fa5a-4067-b54b-28dbc39641cd" />
+
 
 ### 文件变更追踪与回滚
 - 所有文件修改（创建/修改/删除）在侧边栏实时追踪
@@ -75,6 +84,8 @@ GitHub Copilot 原生支持企业 SSO（SAML/OIDC），与企业现有的 Identi
 ### 插件市场
 - 添加基于 Git 仓库的插件市场源，浏览社区 Agents、Skills 和 MCP Servers
 - 在设置面板中安装和卸载插件
+<img width="2774" height="1082" alt="image" src="https://github.com/user-attachments/assets/0a2e11f5-c254-4956-b13d-813182f163e3" />
+
 
 ### 设置与配置
 - 每个线程可独立配置项目目录
@@ -84,6 +95,8 @@ GitHub Copilot 原生支持企业 SSO（SAML/OIDC），与企业现有的 Identi
 ## Claude Code 生态兼容
 
 本应用兼容 Claude Code 的 Agent、Skill、Command 和 MCP 配置规范，可以直接复用已有的 Claude Code 生态资源。
+<img width="2780" height="418" alt="image" src="https://github.com/user-attachments/assets/2e7419ed-a2d6-4bac-8e25-a8f67ec8eba8" />
+
 
 ### Agent
 
